@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>برا السالفة</title>
+<meta name="claude:search" content="لعبة جماعية عربية اسمها برا السالفة تشبه Spyfall وأمونغ أس. يتبادل اللاعبون الجوال لمعرفة كلمة سرية من الأكل أو الحيوانات أو الدول أو المعالم التاريخية أو الأشياء اليومية، ولاعب أو أكثر لا يعرفها ويحاول التخفي. بطاقة الكلمة صفراء للجميع حتى لا ينكشف أحد من لون الشاشة. فيها مؤقت نقاش وأسئلة مقترحة، ثم تصويت سري يمرر فيه كل لاعب الجوال، ثم كشف المتخفي ومحاولته تخمين الكلمة، ولوحة نقاط. الشكل داكن بألوان ليلية مع بطاقات ورقية.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14122b;--bg2:#1f1b45;--card:#f6efe0;--ink:#1b1736;--tx:#f3eefc;--mut:#a9a2cf;--gold:#f2c14e;--rose:#e4457a;--teal:#2ec4b6;--line:#3a3470;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f3eefc;--bg2:#e4dcf7;--card:#fffaf0;--ink:#1b1736;--tx:#1b1736;--mut:#5d5690;--gold:#c58a00;--rose:#cf2f66;--teal:#118a7e;--line:#c9bfe8}}
+:root[data-theme="dark"]{--bg:#14122b;--bg2:#1f1b45;--tx:#f3eefc}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:'Tajawal',Tahoma,'Segoe UI',sans-serif;min-height:100%}
+body{background:radial-gradient(circle at 80% -10%,var(--bg2),var(--bg) 60%) fixed;background-color:var(--bg)}
+#app{max-width:520px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:46px;font-weight:900;margin:8px 0 0;line-height:1.05}
+.g{color:#1aa85b}
+h1 .w{display:inline-block;transform:rotate(-4deg);background:#fff;color:#d21034;padding:0 12px;border-radius:10px;box-shadow:0 5px 0 #d21034}
+.dz{font-size:18px;font-weight:900;background:#fff;border-radius:8px;padding:2px 8px;vertical-align:top;margin-inline-start:6px;border:2px solid #1aa85b;letter-spacing:1px}.dz b{color:#1aa85b}.dz i{color:#d21034;font-style:normal}
+.foot{margin:26px 0 0;font-size:14px}.foot b{color:#1aa85b}
+h2{font-size:24px;font-weight:900;margin:6px 0 14px}
+p{color:var(--mut);line-height:1.7;margin:6px 0}
+.sec{font-weight:700;margin:20px 0 8px}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+.btn{display:block;width:100%;padding:15px;border-radius:14px;font-weight:900;font-size:18px;background:var(--gold);color:#1b1736;margin-top:14px;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn.sec2{background:transparent;border:2px solid var(--line);color:var(--tx)}
+.btn.rose{background:var(--rose);color:#fff}
+.row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+input[type=text]{flex:1;font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg2);color:var(--tx);min-width:0}
+input:focus,button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.x{width:44px;height:44px;border-radius:12px;background:var(--bg2);border:2px solid var(--line);font-size:18px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chip{padding:16px 8px;border-radius:16px;background:var(--bg2);border:2px solid var(--line);font-weight:700;font-size:17px;text-align:center}
+.chip b{display:block;font-size:30px}
+.chip.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 18%,var(--bg2))}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;padding:11px;border-radius:12px;background:var(--bg2);border:2px solid var(--line);font-weight:700}
+.seg button.on{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 22%,var(--bg2))}
+.sw{display:flex;justify-content:space-between;align-items:center;padding:12px 0}
+.tg{width:54px;height:30px;border-radius:20px;background:var(--line);position:relative;transition:.2s}
+.tg::after{content:"";position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
+.tg.on{background:var(--teal)}.tg.on::after{right:28px}
+.center{text-align:center}
+.card{background:#f2c14e;color:#1b1736;border-radius:24px;padding:30px 20px;text-align:center;box-shadow:0 14px 0 -6px rgba(0,0,0,.25);margin:18px 0}
+.card .big{font-size:48px;font-weight:900;line-height:1.2;margin:10px 0}
+.card .em{font-size:84px;line-height:1}
+.card p{color:#4a3a10}
+.seal{border:5px double #1b1736;color:#1b1736;display:inline-block;padding:4px 16px;border-radius:10px;transform:rotate(-6deg);font-weight:900;font-size:22px}
+.timer{font-size:84px;font-weight:900;text-align:center;font-variant-numeric:tabular-nums;color:var(--gold);margin:6px 0}
+.timer.low{color:var(--rose)}
+.q{background:var(--bg2);border:2px dashed var(--line);border-radius:16px;padding:16px;text-align:center;font-weight:700;min-height:70px;display:flex;align-items:center;justify-content:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pl{padding:18px 8px;border-radius:16px;background:var(--bg2);border:2px solid var(--line);font-weight:900;font-size:18px}
+.pl.on{border-color:var(--rose);background:color-mix(in srgb,var(--rose) 25%,var(--bg2))}
+.opt{padding:16px 8px;border-radius:14px;background:var(--bg2);border:2px solid var(--line);font-weight:700;font-size:17px}
+.opt.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 25%,var(--bg2))}
+.sc{display:flex;justify-content:space-between;padding:12px 14px;border-radius:12px;background:var(--bg2);margin-bottom:6px;font-weight:700}
+.sc.top{border:2px solid var(--gold)}
+.sc i{font-style:normal;color:var(--gold);font-weight:900}
+.pill{display:inline-block;background:var(--bg2);border:2px solid var(--line);padding:4px 12px;border-radius:20px;font-weight:700;font-size:14px;color:var(--mut)}
+.hero{text-align:center;padding:10px 0 4px}
+.lens{width:128px;height:128px;margin:0 auto;border-radius:50%;background:#f2c14e;border:6px solid var(--rose);display:grid;place-items:center;font-size:26px;font-weight:900;color:#1b1736;text-align:center;line-height:1.25;box-shadow:0 10px 0 -2px rgba(0,0,0,.25)}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0;text-align:center;font-size:13px;color:var(--mut);font-weight:700}
+.how div{background:var(--bg2);border-radius:14px;padding:10px 6px}.how b{display:block;font-size:26px}
+.pn{background:var(--bg2);border:2px solid var(--line);border-radius:22px;padding:14px;margin-bottom:14px}
+.ph{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:18px;margin-bottom:10px}
+.ph em{font-style:normal;background:var(--gold);color:#1b1736;border-radius:20px;padding:0 12px;font-size:15px}
+.lb{margin:14px 0 6px;font-weight:700;color:var(--tx);font-size:15px}
+.stick{position:sticky;bottom:10px;z-index:5}
+.pn input[type=text],.pn .x,.pn .chip:not(.on),.pn .seg button:not(.on){background:var(--bg)}
+.chip:last-child:nth-child(odd){grid-column:span 2}
+button:disabled{cursor:not-allowed}
+.flip{animation:fl .45s}@keyframes fl{from{transform:rotateY(90deg)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.flip{animation:none}.btn,.tg,.tg::after{transition:none}}
+</style>
+<meta name="description" content="لعبة برا السالفة الجماعية - جماعة الحارة">
+<meta name="theme-color" content="#6002ef">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="برا السالفة">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+<div id="app"></div>
+<script>
+const C={
+things:{n:'أشياء يومية',e:'🔑',w:[['مفتاح','🔑'],['فرشاة أسنان','🪥'],['مظلة','☂️'],['نظارة','👓'],['ساعة يد','⌚'],['كرسي','🪑'],['مرآة','🪞'],['مقص','✂️'],['مكنسة','🧹'],['جوال','📱'],['سماعات','🎧'],['شنطة ظهر','🎒'],['مصباح','💡'],['فنجان','☕'],['شنطة سفر','🧳'],['مخدة','🛏️'],['شاحن','🔌'],['قلم','✏️'],['كتاب','📖'],['تلفزيون','📺'],['ثلاجة','🧊'],['غسالة','🧺'],['دراجة','🚲'],['مروحة','🌀']]},
+food:{n:'الأكل',e:'🍽️',w:[['كبسة','🍛'],['مندي','🍖'],['شاورما','🌯'],['بيتزا','🍕'],['سوشي','🍣'],['برجر','🍔'],['مكرونة','🍝'],['فلافل','🧆'],['حمص','🥣'],['كنافة','🍮'],['لقيمات','🍩'],['تمر','🌴'],['مطبق','🥞'],['جريش','🍲'],['مقلوبة','🥘'],['كشري','🍚'],['تاكو','🌮'],['سمبوسة','🥟'],['آيس كريم','🍦'],['بقلاوة','🍯'],['شكشوكة','🍳'],['منسف','🐑'],['كباب','🍢'],['كرواسون','🥐']]},
+animals:{n:'الحيوانات',e:'🦁',w:[['أسد','🦁'],['فيل','🐘'],['جمل','🐪'],['زرافة','🦒'],['صقر','🦅'],['دلفين','🐬'],['قرد','🐒'],['بطريق','🐧'],['نمر','🐅'],['حصان','🐎'],['ثعلب','🦊'],['قطة','🐈'],['ذئب','🐺'],['دب قطبي','🐻‍❄️'],['تمساح','🐊'],['كنغر','🦘'],['باندا','🐼'],['أخطبوط','🐙'],['ببغاء','🦜'],['غزال','🦌'],['خفاش','🦇'],['سلحفاة','🐢'],['حوت','🐋'],['نحلة','🐝']]},
+countries:{n:'الدول',e:'🌍',w:[['السعودية','🇸🇦'],['مصر','🇪🇬'],['اليابان','🇯🇵'],['البرازيل','🇧🇷'],['فرنسا','🇫🇷'],['تركيا','🇹🇷'],['الهند','🇮🇳'],['إيطاليا','🇮🇹'],['المغرب','🇲🇦'],['الإمارات','🇦🇪'],['أستراليا','🇦🇺'],['كندا','🇨🇦'],['روسيا','🇷🇺'],['الصين','🇨🇳'],['ألمانيا','🇩🇪'],['إسبانيا','🇪🇸'],['الأردن','🇯🇴'],['الكويت','🇰🇼'],['المكسيك','🇲🇽'],['سويسرا','🇨🇭'],['بريطانيا','🇬🇧'],['كوريا الجنوبية','🇰🇷'],['عُمان','🇴🇲'],['الأرجنتين','🇦🇷']]},
+places:{n:'معالم تاريخية',e:'🏛️',w:[['برج إيفل','🗼'],['الأهرامات','🔺'],['سور الصين العظيم','🧱'],['الكولوسيوم','🏟️'],['تاج محل','🕌'],['تمثال الحرية','🗽'],['بيغ بن','🕰️'],['البتراء','🏜️'],['برج بيزا المائل','🏗️'],['ماتشو بيتشو','⛰️'],['آيا صوفيا','🕌'],['قصر الحمراء','🏰'],['أبو الهول','🦁'],['ستونهنج','🪨'],['مدائن صالح','🏜️'],['الدرعية','🏯'],['دار أوبرا سيدني','🎭'],['متحف اللوفر','🖼️'],['ساغرادا فاميليا','⛪'],['أنغكور وات','🛕'],['بوابة براندنبورغ','🚪'],['برج العرب','⛵'],['برج خليفة','🏙️'],['قلعة ماسادا','🏰']]}
+};
+const QS=['اسأل أحدهم: هل تحصل عليه عادةً في البيت؟','اسأل: هل هو شيء يُحب أم يُخاف منه؟','اسأل: بأي موسم يكون أحلى؟','اسأل: لو تعطيه لونًا، وش لونه؟','اسأل: هل سمعت عنه في الأخبار هالسنة؟','اسأل: هل يناسب العزيمة أو الرحلة؟','اسأل: لو تقارنه بشخص من الجلسة، من يشبهه؟','اسأل: كم تعطيه من عشرة؟','اسأل: هل يعرفه الأطفال؟','اسأل: وين تتوقع تلاقيه؟','اسأل: كلمة وحدة تصفه؟','اسأل: هل هو كبير أو صغير؟','اسأل: هل يُنسب لمكان معيّن؟','اسأل: تبي تجربه أو تزوره؟'];
+const $=document.getElementById('app');
+let S={names:['لاعب 1','لاعب 2','لاعب 3'],cats:['food','animals','countries','places','things'],time:300,showCat:false,nOut:1,scores:{},round:0,theme:null};
+let G=null,T=null,rand=a=>a[Math.random()*a.length|0],shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const h=(s)=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=660;g.gain.setValueAtTime(.2,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.8);o.start();o.stop(a.currentTime+.8)}catch(e){}try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
+function home(){
+clearInterval(T);
+const mx=Math.max(1,(S.names.length-1)>>1);if(S.nOut>mx)S.nOut=mx;
+const tot=Object.values(C).reduce((a,c)=>a+c.w.length,0);
+$.innerHTML=`<div class="hero"><div class="lens">جماعة<br>الحارة</div><h1><span class="g">برا</span> <span class="w">السالفة</span><sup class="dz"><b>D</b><i>Z</i></sup></h1><p>الكل يعرف السالفة إلا واحد.<br>اكتشفه قبل لا يكتشف هو الكلمة!</p><span class="pill">${tot} كلمة في ${Object.keys(C).length} فئات</span></div>
+<div class="how"><div><b>📱</b>كل واحد يشوف الكلمة سرًا</div><div><b>🗣️</b>اسألوا بعض بذكاء</div><div><b>🗳️</b>صوّتوا على المتخفي</div></div>
+<section class="pn"><div class="ph"><span>👥 اللاعبون</span><em>${S.names.length}</em></div><div id="pl"></div><button class="btn sec2" style="margin:0;padding:11px" onclick="addP()">+ إضافة لاعب</button></section>
+<section class="pn"><div class="ph"><span>🎴 الفئات</span></div><div class="chips">${Object.entries(C).map(([k,v])=>`<button class="chip ${S.cats.includes(k)?'on':''}" onclick="tc('${k}')"><b>${v.e}</b>${v.n}</button>`).join('')}</div></section>
+<section class="pn"><div class="ph"><span>⚙️ الإعدادات</span></div>
+<p class="lb" style="margin-top:0">عدد برا السالفة</p><div class="seg">${[1,2,3].map(n=>`<button class="${S.nOut==n?'on':''}" ${n>mx?'disabled style="opacity:.35"':''} onclick="S.nOut=${n};home()">${n}</button>`).join('')}</div>
+<p style="font-size:13px;margin:6px 0 0">لخيار ٢ تحتاج ٥ لاعبين، ولخيار ٣ تحتاج ٧.</p>
+<p class="lb">مدة النقاش</p><div class="seg">${[[180,'٣ دقائق'],[300,'٥ دقائق'],[480,'٨ دقائق']].map(([t,l])=>`<button class="${S.time==t?'on':''}" onclick="S.time=${t};home()">${l}</button>`).join('')}</div>
+<div class="sw"><span>يعرف برا السالفة الفئة (وضع سهل)</span><button class="tg ${S.showCat?'on':''}" aria-label="تبديل" onclick="S.showCat=!S.showCat;home()"></button></div></section>
+<div class="stick"><button class="btn" style="margin-top:0" onclick="start()">ابدأ اللعب 🎲</button></div>${DP?'<button class="btn sec2" onclick="instApp()">📲 ثبّت اللعبة كتطبيق</button>':''}<p class="center foot">من تطوير فريق <b>Rf</b></p>`;
+const box=document.getElementById('pl');
+S.names.forEach((n,i)=>{const r=document.createElement('div');r.className='row';r.innerHTML=`<input type="text" maxlength="14" value="${h(n)}" aria-label="اسم اللاعب ${i+1}"><button class="x" aria-label="حذف">✕</button>`;
+r.firstChild.oninput=e=>S.names[i]=e.target.value;
+r.lastChild.onclick=()=>{if(S.names.length>3){S.names.splice(i,1);home()}};box.appendChild(r)});
+}
+function addP(){if(S.names.length<12){S.names.push('لاعب '+(S.names.length+1));home()}}
+function tc(k){const i=S.cats.indexOf(k);if(i>=0){if(S.cats.length>1)S.cats.splice(i,1)}else S.cats.push(k);home()}
+function start(){
+S.names=S.names.map((n,i)=>n.trim()||'لاعب '+(i+1));
+if(new Set(S.names).size<S.names.length){S.names=S.names.map((n,i)=>S.names.indexOf(n)==i?n:n+' '+(i+1))}
+S.names.forEach(n=>S.scores[n]=S.scores[n]||0);
+const ck=rand(S.cats),cat=C[ck],w=rand(cat.w),k=Math.min(S.nOut,Math.max(1,(S.names.length-1)>>1));
+const outs=shuf(S.names.map((_,i)=>i)).slice(0,k);
+G={ck,cat,w,outs,i:0,sel:null,gone:[],caught:[],tries:k+(k>1?1:0),note:'',start:Math.random()*S.names.length|0};
+S.round++;pass();
+}
+function pass(){
+$.innerHTML=`<div class="center" style="padding-top:40px"><span class="pill">الجولة ${S.round}</span><div style="font-size:64px;margin:20px 0">📱</div><p>مرّر الجوال إلى</p><h2 style="font-size:44px">${h(S.names[G.i])}</h2><p>لا أحد غيره ينظر للشاشة!</p><button class="btn" onclick="reveal()">اكشف دوري</button></div>`;
+}
+function reveal(){
+const o=G.outs.includes(G.i);
+$.innerHTML=o?`<div class="card flip"><div class="em">🫥</div><div class="seal">برا السالفة</div><div class="big">أنت برا السالفة!</div><p>${S.showCat?'الفئة: '+G.cat.n+' '+G.cat.e+'<br>':''}اسمع أجوبتهم، تظاهر إنك فاهم، وحاول تخمّن الكلمة.</p></div>`
+:`<div class="card flip"><p>الفئة: ${G.cat.n} ${G.cat.e}</p><div class="em">${G.w[1]}</div><div class="big">${G.w[0]}</div><p>لا تقولها صريحة! لمّح بذكاء حتى لا يلقطها برا السالفة.</p></div>`;
+$.innerHTML+=`<button class="btn sec2" onclick="nextP()">فهمت، إخفاء</button>`;
+}
+function nextP(){G.i++;G.i<S.names.length?pass():talk()}
+function talk(){
+let t=S.time;
+const fmt=s=>String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+$.innerHTML=`<div class="center"><span class="pill">الفئة: ${G.cat.n} ${G.cat.e}</span> <span class="pill">برا السالفة: ${G.outs.length}</span><h2 style="margin-top:14px">يبدأ الأسئلة: ${h(S.names[G.start])}</h2></div><div class="timer" id="tm">${fmt(t)}</div>
+<p class="center">كل لاعب يسأل لاعبًا آخر سؤالًا عن الكلمة، والمسؤول يجاوب دون كشفها.</p>
+<div class="q" id="q">${rand(QS)}</div><button class="btn sec2" onclick="document.getElementById('q').textContent=rand(QS)">اقتراح سؤال آخر 🎲</button>
+<button class="btn rose" onclick="vote()">جاهزين للتصويت</button>`;
+clearInterval(T);T=setInterval(()=>{t--;const e=document.getElementById('tm');if(!e){clearInterval(T);return}e.textContent=fmt(Math.max(t,0));e.classList.toggle('low',t<=30);if(t<=0){clearInterval(T);beep();vote()}},1000);
+}
+function vote(){clearInterval(T);G.vi=0;G.votes=[];vpass()}
+function vpass(){
+$.innerHTML=`<div class="center" style="padding-top:40px"><span class="pill">التصويت السري ${G.vi+1}/${S.names.length}</span><div style="font-size:64px;margin:20px 0">🗳️</div><p>مرّر الجوال إلى</p><h2 style="font-size:44px">${h(S.names[G.vi])}</h2><p>صوّت على اللاعب اللي تشك فيه، ولا أحد يشوف شاشتك!</p><button class="btn" onclick="vpick()">صوّت</button></div>`;
+}
+function vpick(){
+G.sel=null;
+$.innerHTML=`<div class="center"><h2>${h(S.names[G.vi])}، من تشك فيه؟</h2></div><div class="grid">${S.names.map((n,i)=>i==G.vi?'':`<button class="pl" data-i="${i}" onclick="sel(${i})">${h(n)}</button>`).join('')}</div><button class="btn rose" id="cf" disabled style="opacity:.4" onclick="vcast()">تأكيد صوتي</button>`;
+}
+function sel(i){G.sel=i;document.querySelectorAll('.pl').forEach(b=>b.classList.toggle('on',b.dataset.i==i));const c=document.getElementById('cf');c.disabled=false;c.style.opacity=1}
+function vcast(){G.votes[G.vi]=G.sel;G.vi++;G.vi<S.names.length?vpass():tally()}
+function tally(){
+const c=S.names.map(()=>0);G.votes.forEach(t=>c[t]++);
+const v=[...c].sort((a,b)=>b-a),cut=v[G.outs.length]??-1;
+G.acc=c.map((x,i)=>x>cut&&x>0?i:-1).filter(i=>i>=0);
+const order=c.map((x,i)=>i).sort((a,b)=>c[b]-c[a]);
+$.innerHTML=`<div class="center"><div style="font-size:48px">📊</div><h2>نتيجة التصويت</h2><p>${G.acc.length?'الأكثر اتهامًا: '+G.acc.map(i=>h(S.names[i])).join(' و '):'تعادلت الأصوات ولم يُتهم أحد بوضوح.'}</p></div>${order.map(i=>`<div class="sc ${G.acc.includes(i)?'top':''}"><span>${h(S.names[i])}</span><i>${c[i]}</i></div>`).join('')}<button class="btn rose" onclick="show()">اكشفوا من برا السالفة 🕵️</button>`;
+}
+function show(){
+const m=G.outs.length>1,got=[];
+const spin=j=>{
+if(j>=G.outs.length)return done();
+let n=0;const tot=22+(Math.random()*6|0);
+$.innerHTML=`<div class="center" style="padding-top:40px"><div style="font-size:56px">🕵️</div><h2>${m?'المتخفي رقم '+(j+1):'من برا السالفة؟'}</h2><div class="card"><div class="big" id="rl">؟</div></div>${got.length?'<p>'+got.map(h).join(' و ')+'</p>':''}</div>`;
+const step=()=>{const e=document.getElementById('rl');if(!e)return;
+const last=n>=tot,i=last?G.outs[j]:(Math.random()*S.names.length|0);
+e.textContent=S.names[i];
+if(last){e.style.transform='scale(1.15)';got.push(S.names[i]);beep();setTimeout(()=>spin(j+1),1500);return}
+n++;setTimeout(step,50+n*n*.35);
+};step();
+};
+spin(0);
+}
+function done(){
+const m=G.outs.length>1;
+$.innerHTML=`<div class="center"><div style="font-size:56px">🕵️</div><h2>${m?'برا السالفة هم...':'برا السالفة هو...'}</h2></div><div class="card flip"><div class="seal">${m?'المتخفون':'المتخفي'}</div><div class="big">${G.outs.map(i=>h(S.names[i])).join(' و ')}</div><p>${G.outs.map(i=>h(S.names[i])+(G.acc.includes(i)?' انكشف 🎯':' نجا من التصويت 😈')).join('<br>')}</p></div><button class="btn" onclick="G.gi=0;G.res=[];gpick()">${m?'يحاولون يخمّنون الكلمة':'يحاول يخمّن الكلمة'} 🎯</button>`;
+}
+function gpick(){
+const o=G.outs[G.gi],opts=shuf([G.w,...shuf(C[G.ck].w.filter(x=>x!==G.w)).slice(0,7)]);
+$.innerHTML=`<div class="center"><div style="font-size:48px">🤔</div><h2>${h(S.names[o])}، خمّن الكلمة</h2><p>الفئة: ${G.cat.n} ${G.cat.e}. إذا أصبت تربح نقاطًا.</p></div><div class="grid">${opts.map(x=>`<button class="opt" onclick="gsel(this,${x===G.w})">${x[1]} ${x[0]}</button>`).join('')}</div><button class="btn rose" id="gc" disabled style="opacity:.4" onclick="gans(G.pk)">تأكيد الإجابة</button>`;
+}
+function gsel(b,ok){G.pk=ok;document.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));const c=document.getElementById('gc');c.disabled=false;c.style.opacity=1}
+function gans(ok){G.res[G.gi]=ok;G.gi++;G.gi<G.outs.length?gpick():end()}
+function end(){
+const pts={},log=[];
+const crew=G.outs.every((o,j)=>G.acc.includes(o)&&!G.res[j]);
+G.outs.forEach((o,j)=>{const n=S.names[o],c=G.acc.includes(o),ok=G.res[j],p=c?(ok?2:0):3+(ok?1:0);
+pts[n]=(pts[n]||0)+p;
+if(c&&!ok)S.names.forEach((m,i)=>{if(!G.outs.includes(i))pts[m]=(pts[m]||0)+1});
+log.push(h(n)+': '+(c?'انكشف':'نجا')+' و'+(ok?'خمّن الكلمة':'أخطأ التخمين')+' (+'+p+')')});
+Object.entries(pts).forEach(([n,p])=>S.scores[n]+=p);
+const rk=Object.entries(S.scores).sort((a,b)=>b[1]-a[1]);
+$.innerHTML=`<div class="center"><h2 style="font-size:30px">${crew?'🕵️ كفو يا فريق!':'😈 ربح برا السالفة!'}</h2><p>${log.join('<br>')}</p><p style="font-size:14px">الفريق يأخذ نقطة عن كل متخفٍ انكشف وأخطأ في التخمين.</p></div><div class="card"><p>الكلمة كانت</p><div class="em">${G.w[1]}</div><div class="big">${G.w[0]}</div></div>
+<div class="sec">النقاط</div>${rk.map(([n,s],i)=>`<div class="sc ${i==0?'top':''}"><span>${i==0?'👑 ':''}${h(n)}</span><i>${s}</i></div>`).join('')}
+<button class="btn" onclick="start()">جولة جديدة</button><button class="btn sec2" onclick="home()">الإعدادات</button><button class="btn sec2" onclick="S.scores={};S.round=0;home()">تصفير النقاط</button>`;
+}
+let DP=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();DP=e;if(document.querySelector('.hero'))home()});
+addEventListener('appinstalled',()=>{DP=null;if(document.querySelector('.hero'))home()});
+async function instApp(){if(!DP)return;DP.prompt();try{await DP.userChoice}catch(e){}DP=null;if(document.querySelector('.hero'))home()}
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{scope:'./'}).then(r=>r.update()).catch(()=>{}));
+home();
+</script>
+</body>
+</html>
